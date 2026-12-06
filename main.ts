@@ -10,8 +10,9 @@ const LINE =
   "$43,500. Bitcoin bounced off the $42,000 December 4 low after the $45,500 breakdown, and short-covering into the close lifts it back toward $44,000 without reclaiming it.";
 
 // The gate requires 1 to 280 characters of UTF-8 text, not only whitespace.
-if (LINE.length < 1 || LINE.length > 280 || LINE.trim().length === 0) {
-  throw new Error(`Entry line must be 1-280 characters, got ${LINE.length}`);
+const MAX_CHARS = 280;
+if (LINE.length < 1 || LINE.length > MAX_CHARS || LINE.trim().length === 0) {
+  throw new Error(`Entry line must be 1-${MAX_CHARS} characters, got ${LINE.length}`);
 }
 
 mkdirSync("/output", { recursive: true });
